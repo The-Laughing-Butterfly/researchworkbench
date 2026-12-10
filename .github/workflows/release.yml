@@ -1,0 +1,37 @@
+name: Release Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK from origin
+        run: |
+          curl -L --fail --retry 3 -o researchworkbench-2.9.29.apk \
+            https://yangyongyi.top/app/researchworkbench-2.9.29.apk
+          ls -lh researchworkbench-2.9.29.apk
+
+      - name: Verify SHA-256
+        run: |
+          echo "dc66a18f77a872e4a7d3173e3c54ce5e4b0eeb8bfa3292888c72e512d69e694b  researchworkbench-2.9.29.apk" | sha256sum -c -
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.9.29
+          name: 研究生工作管理台 2.9.29
+          body: |
+            安卓安装包 2.9.29（versionCode 60）。
+
+            - SHA-256: dc66a18f77a872e4a7d3173e3c54ce5e4b0eeb8bfa3292888c72e512d69e694b
+            - 大小: 41,069,829 字节
+            - 签名不变，可直接覆盖安装
+          files: researchworkbench-2.9.29.apk
+          make_latest: true
