@@ -14,24 +14,25 @@ jobs:
     steps:
       - name: Download APK from origin
         run: |
-          curl -L --fail --retry 3 -o researchworkbench-2.9.29.apk \
-            https://yangyongyi.top/app/researchworkbench-2.9.29.apk
-          ls -lh researchworkbench-2.9.29.apk
+          curl -L --fail --retry 3 -o researchworkbench-2.9.30.apk \
+            https://yangyongyi.top/app/researchworkbench-2.9.30.apk
+          ls -lh researchworkbench-2.9.30.apk
 
       - name: Verify SHA-256
         run: |
-          echo "dc66a18f77a872e4a7d3173e3c54ce5e4b0eeb8bfa3292888c72e512d69e694b  researchworkbench-2.9.29.apk" | sha256sum -c -
+          echo "0e25508b9baae3f7cc6ef4253b9b20858b21b4610b520ff2dd5497cc680aae3a  researchworkbench-2.9.30.apk" | sha256sum -c -
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.9.29
-          name: 研究生工作管理台 2.9.29
+          tag_name: v2.9.30
+          name: 研究生工作管理台 2.9.30
           body: |
-            安卓安装包 2.9.29（versionCode 60）。
+            安卓安装包 2.9.30（versionCode 61）。
 
-            - SHA-256: dc66a18f77a872e4a7d3173e3c54ce5e4b0eeb8bfa3292888c72e512d69e694b
-            - 大小: 41,069,829 字节
+            - 勾选/开关去掉方框，按主题着色；删除入口改为红色描边按钮 + 垃圾桶图标；按钮尺寸统一；顶部标题与同步状态分两行；快捷工具与模块卡图标放大、长标题精简。
+            - SHA-256: 0e25508b9baae3f7cc6ef4253b9b20858b21b4610b520ff2dd5497cc680aae3a
+            - 大小: 41,069,817 字节
             - 签名不变，可直接覆盖安装
-          files: researchworkbench-2.9.29.apk
+          files: researchworkbench-2.9.30.apk
           make_latest: true
