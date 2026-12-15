@@ -14,25 +14,26 @@ jobs:
     steps:
       - name: Download APK from origin
         run: |
-          curl -L --fail --retry 3 -o researchworkbench-2.9.30.apk \
-            https://yangyongyi.top/app/researchworkbench-2.9.30.apk
-          ls -lh researchworkbench-2.9.30.apk
+          curl -L --fail --retry 3 -o researchworkbench-2.9.31.apk \
+            https://yangyongyi.top/app/researchworkbench-2.9.31.apk
+          ls -lh researchworkbench-2.9.31.apk
 
       - name: Verify SHA-256
         run: |
-          echo "0e25508b9baae3f7cc6ef4253b9b20858b21b4610b520ff2dd5497cc680aae3a  researchworkbench-2.9.30.apk" | sha256sum -c -
+          echo "c5e9e6d25acda72e1e79f7533e981d1c4fba3d7fcb8aff86425d029f4a999983  researchworkbench-2.9.31.apk" | sha256sum -c -
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.9.30
-          name: 研究生工作管理台 2.9.30
+          tag_name: v2.9.31
+          name: 研究生工作管理台 2.9.31
           body: |
-            安卓安装包 2.9.30（versionCode 61）。
+            安卓安装包 2.9.31（versionCode 62），修复版。
 
-            - 勾选/开关去掉方框，按主题着色；删除入口改为红色描边按钮 + 垃圾桶图标；按钮尺寸统一；顶部标题与同步状态分两行；快捷工具与模块卡图标放大、长标题精简。
-            - SHA-256: 0e25508b9baae3f7cc6ef4253b9b20858b21b4610b520ff2dd5497cc680aae3a
-            - 大小: 41,069,817 字节
+            - 补齐野外调查条目注册，修复点进条目闪退；附件分享改用 content:// 后 Android 8–9 不再 FileUriExposedException；精确闹钟未授权时自动降级；表单经纬度、报销明细编辑、多闹钟删除后复活等问题修正。
+            - 实验换算台浓度换算改为 1 mg/mL = 1 g/L（原偏差 1000 倍），并补空值校验；课表单双周/跨周调课、日历今天标记、PDF 页码、样品扫码核对与状态流转补全。
+            - SHA-256: c5e9e6d25acda72e1e79f7533e981d1c4fba3d7fcb8aff86425d029f4a999983
+            - 大小: 41,069,871 字节
             - 签名不变，可直接覆盖安装
-          files: researchworkbench-2.9.30.apk
+          files: researchworkbench-2.9.31.apk
           make_latest: true
