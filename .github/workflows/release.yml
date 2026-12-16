@@ -14,34 +14,29 @@ jobs:
     steps:
       - name: Download APK from origin
         run: |
-          curl -L --fail --retry 3 -o researchworkbench-2.9.35.apk \
-            https://yangyongyi.top/app/researchworkbench-2.9.35.apk
-          ls -lh researchworkbench-2.9.35.apk
+          curl -L --fail --retry 3 -o researchworkbench-2.9.36.apk \
+            https://yangyongyi.top/app/researchworkbench-2.9.36.apk
+          ls -lh researchworkbench-2.9.36.apk
 
       - name: Verify SHA-256
         run: |
-          echo "ca3862fedbea9e15fdf43a4c2f69063306f60848a23629a90851628fd519f5e3  researchworkbench-2.9.35.apk" | sha256sum -c -
+          echo "ccce6ccd257ccacf96ee4f7fa64e007fefc310940e23177cc80c8208dc2686f5  researchworkbench-2.9.36.apk" | sha256sum -c -
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.9.35
-          name: 研究生工作管理台 2.9.35
+          tag_name: v2.9.36
+          name: 研究生工作管理台 2.9.36
           body: |
-            安卓安装包 2.9.35（versionCode 66），新增五个板块。
+            安卓安装包 2.9.36（versionCode 67），把网页端还只能在浏览器里做的四项搬进应用。
 
-            - 云端备份：新增「网盘与 WebDAV 备份」，百度网盘授权后一键备份 JSON 快照，也支持坚果云等 WebDAV 同步（经服务端代理，密钥不落在手机上）。
-            - 协作分享：新增「协作分享令牌」，可生成外部填报/协作链接，随时撤销、重发与管理。
-            - 讲座与会议发现：线上检索讲座与会议，关注源推送流按时间列出，可一键入库。
-            - 考试线上检索：输入考试名称查官方报名/考试公告，一键刷新已添加考试的最新动态。
-            - 英语词库与背词：按专业生成词库，每日 10 词背诵，错词本单独复习。
-            - 账号：支持邮箱验证码自助注册；忘记密码可用邮箱验证码或密保问题重置。
-            - 报销：增加所属项目、税额、事由、报销单号、提交日期、预计到账日期，状态细化。
-            - 申请与材料：类型增加竞赛、请假、答辩，状态细化并可记录进度。
-            - 课表与会议：调课可填「调到教室」；会议详情增加独立链接字段。
-            - 其他：文献关键词改为标签；待办支持按所属项目筛选与批量完成。
-            - SHA-256: ca3862fedbea9e15fdf43a4c2f69063306f60848a23629a90851628fd519f5e3
-            - 大小: 41,119,159 字节
+            - 生态统计与分析：按日期、生境、方法、类群或样品方案、状态、类型、点位分组，直接算 n、均值、样本标准差与 95% 误差；两组均值差带合并误差判断；群落指标给 Shannon H′、Simpson 1−D、Pielou 均匀度；样本 × 物种矩阵可导出 CSV。
+            - 登录设备管理：列出在线设备（本机标记、IP、登录与最近活跃时间），支持单台踢下线、踢掉其它设备、全部退出登录，并保留最近 15 条登录记录。
+            - PDF 标注升级：高亮、下划线、删除线、波浪线、框选五种样式，标注按类型保存；新增「阅读笔记」按页汇总带文字的标注，可复制或存入知识库。
+            - 科研 AI 工具箱：论文定题、文献综述、学科翻译、阅读助手、摘要润色五个模板，结果可复制或存入知识库。
+            - 对齐说明：以上四项此前只能在网页端完成，现在应用内原生实现，与站点共用同一份数据。
+            - SHA-256: ccce6ccd257ccacf96ee4f7fa64e007fefc310940e23177cc80c8208dc2686f5
+            - 大小: 41,135,628 字节
             - 签名不变，可直接覆盖安装
-          files: researchworkbench-2.9.35.apk
+          files: researchworkbench-2.9.36.apk
           make_latest: true
