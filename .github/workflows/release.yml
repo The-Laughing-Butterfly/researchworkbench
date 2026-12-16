@@ -14,26 +14,32 @@ jobs:
     steps:
       - name: Download APK from origin
         run: |
-          curl -L --fail --retry 3 -o researchworkbench-2.9.31.apk \
-            https://yangyongyi.top/app/researchworkbench-2.9.31.apk
-          ls -lh researchworkbench-2.9.31.apk
+          curl -L --fail --retry 3 -o researchworkbench-2.9.32.apk \
+            https://yangyongyi.top/app/researchworkbench-2.9.32.apk
+          ls -lh researchworkbench-2.9.32.apk
 
       - name: Verify SHA-256
         run: |
-          echo "c5e9e6d25acda72e1e79f7533e981d1c4fba3d7fcb8aff86425d029f4a999983  researchworkbench-2.9.31.apk" | sha256sum -c -
+          echo "5ca2ed2828602778e6d442f0662c2466ba5f23c1cef17c59b790447a4bc62040  researchworkbench-2.9.32.apk" | sha256sum -c -
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.9.31
-          name: 研究生工作管理台 2.9.31
+          tag_name: v2.9.32
+          name: 研究生工作管理台 2.9.32
           body: |
-            安卓安装包 2.9.31（versionCode 62），修复版。
+            安卓安装包 2.9.32（versionCode 63），整体改进版。
 
-            - 补齐野外调查条目注册，修复点进条目闪退；附件分享改用 content:// 后 Android 8–9 不再 FileUriExposedException；精确闹钟未授权时自动降级；表单经纬度、报销明细编辑、多闹钟删除后复活等问题修正。
-            - 实验换算台浓度换算改为 1 mg/mL = 1 g/L（原偏差 1000 倍），并补空值校验；课表单双周/跨周调课、日历今天标记、PDF 页码、样品扫码核对与状态流转补全。
-            - SHA-256: c5e9e6d25acda72e1e79f7533e981d1c4fba3d7fcb8aff86425d029f4a999983
-            - 大小: 41,069,871 字节
+            - 农历年份、干支与生肖按甲子纪年修正，2026 年春节起正确显示「丙午·马」（此前年份会偏一岁、干支错位）。
+            - 数据安全：切换账号不再把上一个账号未同步的改动带过去；并发拉取增加序号与账号校验，迟到的旧响应不会覆盖当前数据。
+            - 同步改为单线程串行，避免同时推拉互相覆盖；离线时同步回调不再无反馈；登录失效会明确提示「请重新登录」。
+            - 登录：服务端返回缺少凭证时不再当作登录成功，直接报错。
+            - 课表：周次支持「1-8单,10-16」这类混合写法；调课到 0 节次不再错乱；学期开始日自动归一到周一，非法日期有兜底。
+            - 附件：上传超过 25 MB 明确报错；分享文件路径做净化；详情页显示自定义附件分组。
+            - 图片预览：长图按宽高双向缩放，避免大图预览内存溢出。
+            - 新增「文献分享」模块；实验表单结果分组、导出脚本、日历重绘等若干修正。
+            - SHA-256: 5ca2ed2828602778e6d442f0662c2466ba5f23c1cef17c59b790447a4bc62040
+            - 大小: 41,086,263 字节
             - 签名不变，可直接覆盖安装
-          files: researchworkbench-2.9.31.apk
+          files: researchworkbench-2.9.32.apk
           make_latest: true
