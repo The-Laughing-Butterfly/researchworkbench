@@ -14,29 +14,29 @@ jobs:
     steps:
       - name: Download APK from origin
         run: |
-          curl -L --fail --retry 3 -o researchworkbench-2.9.36.apk \
-            https://yangyongyi.top/app/researchworkbench-2.9.36.apk
-          ls -lh researchworkbench-2.9.36.apk
+          curl -L --fail --retry 3 -o researchworkbench-2.9.37.apk \
+            https://yangyongyi.top/app/researchworkbench-2.9.37.apk
+          ls -lh researchworkbench-2.9.37.apk
 
       - name: Verify SHA-256
         run: |
-          echo "ccce6ccd257ccacf96ee4f7fa64e007fefc310940e23177cc80c8208dc2686f5  researchworkbench-2.9.36.apk" | sha256sum -c -
+          echo "73527de51fa2f38b16527e38fe305b1400f22c8d4064db1829a84ea4cfabdb6e  researchworkbench-2.9.37.apk" | sha256sum -c -
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.9.36
-          name: 研究生工作管理台 2.9.36
+          tag_name: v2.9.37
+          name: 研究生工作管理台 2.9.37
           body: |
-            安卓安装包 2.9.36（versionCode 67），把网页端还只能在浏览器里做的四项搬进应用。
+            安卓安装包 2.9.37（versionCode 68），这一版重点修「同一账号下 App 内容和网站不同步」，并加上了强制更新门禁。
 
-            - 生态统计与分析：按日期、生境、方法、类群或样品方案、状态、类型、点位分组，直接算 n、均值、样本标准差与 95% 误差；两组均值差带合并误差判断；群落指标给 Shannon H′、Simpson 1−D、Pielou 均匀度；样本 × 物种矩阵可导出 CSV。
-            - 登录设备管理：列出在线设备（本机标记、IP、登录与最近活跃时间），支持单台踢下线、踢掉其它设备、全部退出登录，并保留最近 15 条登录记录。
-            - PDF 标注升级：高亮、下划线、删除线、波浪线、框选五种样式，标注按类型保存；新增「阅读笔记」按页汇总带文字的标注，可复制或存入知识库。
-            - 科研 AI 工具箱：论文定题、文献综述、学科翻译、阅读助手、摘要润色五个模板，结果可复制或存入知识库。
-            - 对齐说明：以上四项此前只能在网页端完成，现在应用内原生实现，与站点共用同一份数据。
-            - SHA-256: ccce6ccd257ccacf96ee4f7fa64e007fefc310940e23177cc80c8208dc2686f5
-            - 大小: 41,135,628 字节
+            - 同步改成三向合并：App 和网页推送时都带「上次拉取的云端版本号」，服务端按 id 合并——对端新增的内容保留，任何一端删掉的才真删除，不再两端整包互相覆盖。
+            - 首次同步保护：新装或刚登录、还没有云端基线时，先取一次云端做并集再上传，不会用空文档盖掉云端数据。
+            - 上传失败自动重试 4 次（4/8/12/16 秒退避），网络恢复后自动补推，不用手动点同步。
+            - 强制更新：服务器 version.json 的 minCode 高于本机版本时，启动即弹不可关闭的更新提示，必须先更新才能继续使用。
+            - 网页端同步补丁同步上线：推送带基线、按服务端版本号判断是否拉取、Service Worker 对 JS 改为网络优先。
+            - SHA-256: 73527de51fa2f38b16527e38fe305b1400f22c8d4064db1829a84ea4cfabdb6e
+            - 大小: 41,135,623 字节
             - 签名不变，可直接覆盖安装
-          files: researchworkbench-2.9.36.apk
+          files: researchworkbench-2.9.37.apk
           make_latest: true
