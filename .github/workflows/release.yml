@@ -14,29 +14,29 @@ jobs:
     steps:
       - name: Download APK from origin
         run: |
-          curl -L --fail --retry 3 -o researchworkbench-2.9.37.apk \
-            https://yangyongyi.top/app/researchworkbench-2.9.37.apk
-          ls -lh researchworkbench-2.9.37.apk
+          curl -L --fail --retry 3 -o researchworkbench-2.9.38.apk \
+            https://yangyongyi.top/app/researchworkbench-2.9.38.apk
+          ls -lh researchworkbench-2.9.38.apk
 
       - name: Verify SHA-256
         run: |
-          echo "73527de51fa2f38b16527e38fe305b1400f22c8d4064db1829a84ea4cfabdb6e  researchworkbench-2.9.37.apk" | sha256sum -c -
+          echo "c3b25d7f39e13de966241df17e92308c313fc3e8091fe150a22f10e1c78aac0e  researchworkbench-2.9.38.apk" | sha256sum -c -
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.9.37
-          name: 研究生工作管理台 2.9.37
+          tag_name: v2.9.38
+          name: 研究生工作管理台 2.9.38
           body: |
-            安卓安装包 2.9.37（versionCode 68），这一版重点修「同一账号下 App 内容和网站不同步」，并加上了强制更新门禁。
+            安卓安装包 2.9.38（versionCode 69），这一版把「同步不同步」彻底收口，并补齐两处与网站的功能差距。
 
-            - 同步改成三向合并：App 和网页推送时都带「上次拉取的云端版本号」，服务端按 id 合并——对端新增的内容保留，任何一端删掉的才真删除，不再两端整包互相覆盖。
-            - 首次同步保护：新装或刚登录、还没有云端基线时，先取一次云端做并集再上传，不会用空文档盖掉云端数据。
-            - 上传失败自动重试 4 次（4/8/12/16 秒退避），网络恢复后自动补推，不用手动点同步。
-            - 强制更新：服务器 version.json 的 minCode 高于本机版本时，启动即弹不可关闭的更新提示，必须先更新才能继续使用。
-            - 网页端同步补丁同步上线：推送带基线、按服务端版本号判断是否拉取、Service Worker 对 JS 改为网络优先。
-            - SHA-256: 73527de51fa2f38b16527e38fe305b1400f22c8d4064db1829a84ea4cfabdb6e
-            - 大小: 41,135,623 字节
+            - 服务端合并逻辑改为「不带基线也合并」：新装 App、2.9.36 及更早版本、网页刷新、后台标签页这些拿不到基线的客户端，推送时不再整包覆盖，云端独有条目一律保留，删除仍按墓碑生效。
+            - 网页端同步基线按账号持久化到本机，刷新页面或新开标签页后第一次保存也带正确基线。
+            - 网页端拉取加了保护：本机刚改过（9 秒内）或上次推送失败（60 秒内）时本轮不拉取，避免覆盖未上传的改动。
+            - 试剂库存新增「条码识别」：本机商品库优先、未命中再联网，自动填名称/规格/供应商，商品库随账号同步，与网站共用一份。
+            - 文献 PDF 预览新增「站内」入口：可直接看到同一份 PDF 在网站端的标注（页码/类型/备注）与阅读笔记，可一键复制。
+            - SHA-256: c3b25d7f39e13de966241df17e92308c313fc3e8091fe150a22f10e1c78aac0e
+            - 大小: 41,135,610 字节
             - 签名不变，可直接覆盖安装
-          files: researchworkbench-2.9.37.apk
+          files: researchworkbench-2.9.38.apk
           make_latest: true
